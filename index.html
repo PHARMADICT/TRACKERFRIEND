@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Boots Pharmacy Shift Log & Mandatory Checklist PWA">
+
+  <!-- PWA / Apple -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BootsRx">
+  <meta name="theme-color" content="#F4F7FF">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Apple touch icons -->
+  <link rel="apple-touch-icon" href="icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png">
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <title>BootsRx · Shift Log</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:opsz,wght@6..30,400;6..30,500;6..30,600;6..30,700;6..30,800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+  <div class="screens">
+
+    <!-- ═══════════════════════════════
+         HOME SCREEN
+    ════════════════════════════════ -->
+    <div id="scr-home" class="screen active">
+
+      <!-- Header -->
+      <div class="hdr">
+        <div class="hdr-l">
+          <div class="hdr-day" id="hdr-day">TUESDAY</div>
+          <div class="hdr-date" id="hdr-date">25 February 2026</div>
+        </div>
+        <button class="icon-btn" onclick="bellTap()" title="Set shift alarm">🔔</button>
+      </div>
+
+      <!-- ══ FLIP WIDGET ══ -->
+      <div class="widget-wrap">
+        <div class="flip-stage">
+
+          <!-- FRONT: idle / countdown -->
+          <div class="face-front" id="face-front">
+            <div class="shimmer"></div>
+            <div class="wf-top">
+              <span class="wf-lbl">TODAY'S SHIFT</span>
+              <span class="wf-badge" id="wf-badge">NOT STARTED</span>
+            </div>
+            <div class="wf-time empty" id="wf-time">— : —</div>
+            <div class="wf-type" id="wf-type">Set your shift times below ↓</div>
+            <div class="wf-chips">
+              <div class="chip"><span>👤</span><span id="wf-staff">No staff set</span></div>
+              <div class="chip" id="wf-cd-chip"><span>⏱</span><span id="wf-cd">—</span></div>
+            </div>
+            <button class="btn-start" id="btn-start" onclick="handleStart()">
+              <span id="btn-start-ico">▶</span>
+              <span id="btn-start-txt">START SHIFT</span>
+            </button>
+          </div>
+
+          <!-- BACK: active shift + 8hr timer -->
+          <div class="face-back" id="face-back">
+            <div class="shimmer"></div>
+            <div class="wb-pulse-dot"></div>
+            <div class="wb-eyecatch">⚠️ SHIFT ACTIVE</div>
+            <div class="wb-name" id="wb-name">VYSAKH!!</div>
+            <div class="wb-action" id="wb-action">
+              <span class="wb-word">TAKE</span>
+              <span class="wb-word">THE</span>
+              <span class="wb-word">KEY!!</span>
+            </div>
+            <!-- 8-hour countdown -->
+            <div class="timer-row">
+              <div class="timer-box">
+                <div class="timer-num" id="tmr-h">08</div>
+                <div class="timer-lbl">Hours</div>
+              </div>
+              <div class="timer-box">
+                <div class="timer-num" id="tmr-m">00</div>
+                <div class="timer-lbl">Mins</div>
+              </div>
+              <div class="timer-box">
+                <div class="timer-num" id="tmr-s">00</div>
+                <div class="timer-lbl">Secs</div>
+              </div>
+            </div>
+            <!-- Key tracking button -->
+            <button class="wb-key-btn" id="wb-key-btn" data-state="" onclick="keyDone()">
+              ✓ KEY TAKEN — LEAVE KEY
+            </button>
+          </div>
+
+        </div><!-- /flip-stage -->
+      </div><!-- /widget-wrap -->
+
+      <!-- Shift Times -->
+      <div class="time-row">
+        <div class="tbox">
+          <div class="tbox-lbl">Shift Start</div>
+          <input type="time" id="in-start" onchange="onTimeChange()">
+        </div>
+        <div class="tbox">
+          <div class="tbox-lbl">Shift End</div>
+          <input type="time" id="in-end" onchange="onTimeChange()">
+        </div>
+      </div>
+
+      <!-- Staff -->
+      <div class="card">
+        <div class="card-lbl">👥 Staff on Shift</div>
+        <div class="staff-tags" id="staff-tags"></div>
+        <div class="row">
+          <input type="text" class="field" id="staff-field"
+            placeholder="Add name and press Enter"
+            onkeydown="staffKey(event)">
+          <button class="btn-add" onclick="addStaff()">+</button>
+        </div>
+      </div>
+
+      <!-- Notes / Task of Day -->
+      <div class="notes-card">
+        <div class="notes-lbl">⚡ Task of the Day / Reminders</div>
+        <textarea class="notes-ta" id="notes-ta"
+          placeholder="Special tasks, handover notes, reminders…"
+          rows="2"></textarea>
+      </div>
+
+      <!-- Checklist -->
+      <div class="sec-hdr">
+        <div class="sec-t"><span class="sdot"></span>SHIFT CHECKLIST</div>
+        <div class="sbadge" id="cl-prog">0/0</div>
+      </div>
+      <div class="cl" id="cl-container"></div>
+
+      <!-- Proof Photos -->
+      <div class="sec-hdr" style="margin-top:8px">
+        <div class="sec-t"><span class="sdot"></span>PROOF ATTACHMENTS</div>
+        <div class="sbadge" id="proof-badge">REQUIRED</div>
+      </div>
+      <div class="proof-area">
+        <div class="proof-card" id="proof-card" onclick="pickPhoto()">
+          <div class="proof-icon" id="proof-icon">📷</div>
+          <div class="proof-title" id="proof-title">Upload Proof Photo</div>
+          <div class="proof-sub" id="proof-sub">Handover sheet · Key sign · Temp chart</div>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <input type="file" id="photo-input" accept="image/*" multiple
+          style="display:none" onchange="onPhotos(event)">
+      </div>
+
+      <!-- Finish Shift -->
+      <div class="finish-area">
+        <div class="reqs-card">
+          <div class="reqs-title">🔒 Finish Shift requires:</div>
+          <div class="req-item" id="r1"><span>○</span>&nbsp;Shift started</div>
+          <div class="req-item" id="r2"><span>○</span>&nbsp;Staff name(s)</div>
+          <div class="req-item" id="r3"><span>○</span>&nbsp;Required tasks completed</div>
+          <div class="req-item" id="r4"><span>○</span>&nbsp;Proof photo attached</div>
+        </div>
+        <button class="btn-finish" id="btn-finish" onclick="finishShift()" disabled>
+          ✓ FINISH SHIFT &amp; GENERATE SUMMARY
+        </button>
+      </div>
+
+      <div style="height:24px"></div>
+    </div>
+    <!-- /HOME -->
+
+    <!-- ═══════════════════════════════
+         TIMETABLE SCREEN
+    ════════════════════════════════ -->
+    <div id="scr-timetable" class="screen">
+      <div class="pg-hdr">
+        <div class="pg-t">📋 Timetable</div>
+        <div class="pg-s">Upload your rota image or enter manually</div>
+      </div>
+      <div style="padding:0 16px;max-width:480px;margin:0 auto">
+
+        <!-- Current rota card -->
+        <div class="tt-card">
+          <div class="tt-ch">
+            <span class="tt-ct">📅 Current Rota</span>
+            <button class="btn-clr" onclick="clearTT()">Clear</button>
+          </div>
+          <div class="tt-lines" id="tt-lines">
+            <div class="tt-empty">No timetable loaded yet.</div>
+          </div>
+        </div>
+
+        <!-- OCR progress -->
+        <div class="ocr-wrap" id="ocr-wrap">
+          <div class="ocr-spin"></div>
+          <div class="ocr-txt" id="ocr-txt">Scanning image…</div>
+          <div class="ocr-bar"><div class="ocr-fill" id="ocr-fill"></div></div>
+        </div>
+
+        <button class="btn-ul" onclick="pickTT()">
+          📷 Upload Rota Image (Auto-Scan OCR)
+        </button>
+        <input type="file" id="tt-input" accept="image/*" style="display:none"
+          onchange="onTTUpload(event)">
+
+        <button class="btn-mn" onclick="toggleManual()">✏️ Manual Entry</button>
+
+        <div id="manual-area" style="display:none">
+          <textarea class="mta" id="manual-ta"
+            placeholder="09:00-13:00 SARAH&#10;13:00-17:30 AHMED&#10;17:30-22:00 HANDOVER"></textarea>
+          <button class="btn-ul" onclick="saveManual()">✓ Save Timetable</button>
+        </div>
+
+        <!-- Parsed shifts -->
+        <div style="margin-top:16px">
+          <div class="sec-t" style="margin-bottom:10px">
+            <span class="sdot"></span>TAP TO SET AS TODAY'S SHIFT
+          </div>
+          <div id="parsed-list"></div>
+        </div>
+      </div>
+      <div style="height:24px"></div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         HISTORY SCREEN
+    ════════════════════════════════ -->
+    <div id="scr-history" class="screen">
+      <div class="pg-hdr">
+        <div class="pg-t">📂 Shift History</div>
+        <div class="pg-s">All completed shifts stored locally</div>
+      </div>
+      <div id="hist-list" style="padding-top:8px"></div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SETTINGS SCREEN
+    ════════════════════════════════ -->
+    <div id="scr-settings" class="screen">
+      <div class="pg-hdr">
+        <div class="pg-t">⚙️ Settings</div>
+        <div class="pg-s">Profile, alarms, clock records &amp; custom tasks</div>
+      </div>
+      <div class="settings-scroll">
+
+        <!-- Profile -->
+        <div class="sset-section">
+          <div class="sset-hdr">👤 Profile</div>
+          <div class="srow">
+            <div>
+              <div class="srow-lbl">Your Name</div>
+              <div class="srow-sub">Shown on widget after START</div>
+            </div>
+            <input type="text" class="sinp" id="cfg-name" placeholder="VYSAKH" onchange="saveCfg()">
+          </div>
+          <div class="srow">
+            <div>
+              <div class="srow-lbl">Shift Duration (hrs)</div>
+              <div class="srow-sub">Countdown timer on widget flip</div>
+            </div>
+            <input type="number" class="sinp" id="cfg-hours" value="8" min="1" max="24" onchange="saveCfg()">
+          </div>
+          <div class="srow">
+            <div>
+              <div class="srow-lbl">Flip Message</div>
+              <div class="srow-sub">Urgent reminder shown after START</div>
+            </div>
+            <input type="text" class="sinp" id="cfg-msg" placeholder="TAKE THE KEY!!" onchange="saveCfg()">
+          </div>
+        </div>
+
+        <!-- Alarms -->
+        <div class="sset-section">
+          <div class="sset-hdr">⏰ Alarms &amp; Vibration</div>
+          <div class="srow">
+            <div>
+              <div class="srow-lbl">Shift Start Alarm</div>
+              <div class="srow-sub">3 long vibrations at shift time</div>
+            </div>
+            <button class="stoggle on" id="tog-alarm" onclick="toggleSetting('alarm')"></button>
+          </div>
+          <div class="srow">
+            <div>
+              <div class="srow-lbl">15-min Warning</div>
+              <div class="srow-sub">Vibrate 15 minutes before shift</div>
+            </div>
+            <button class="stoggle on" id="tog-warn15" onclick="toggleSetting('warn15')"></button>
+          </div>
+        </div>
+
+        <!-- Clock Records -->
+        <div class="sset-section">
+          <div class="sset-hdr">🕒 Clock Records</div>
+          <div id="clock-records">
+            <div class="tt-empty">No clock records yet.</div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="sset-section">
+          <div class="sset-hdr">📊 Stats</div>
+          <div class="srow">
+            <div class="srow-lbl">Total Shifts Logged</div>
+            <div style="font-family:var(--fm);font-size:17px;font-weight:700;color:var(--p)" id="cfg-total">0</div>
+          </div>
+          <div class="srow">
+            <div class="srow-lbl">Total Hours Worked</div>
+            <div style="font-family:var(--fm);font-size:17px;font-weight:700;color:var(--ok)" id="cfg-hours-total">0h 00m</div>
+          </div>
+        </div>
+
+        <!-- Custom Tasks -->
+        <div class="sset-section">
+          <div class="sset-hdr">✅ Custom Checklist Tasks</div>
+          <div id="custom-tasks-list">
+            <div style="padding:12px 16px;font-size:13px;color:var(--t4)">No custom tasks yet.</div>
+          </div>
+          <div class="addtask-form">
+            <div class="atf-row">
+              <input type="text" class="atf-inp" id="atf-name"
+                placeholder="Task name (e.g. CD Book Check)">
+            </div>
+            <div class="atf-row">
+              <select class="atf-grp" id="atf-grp">
+                <option value="SHIFT START">SHIFT START</option>
+                <option value="DURING SHIFT">DURING SHIFT</option>
+                <option value="HANDOVER" selected>HANDOVER</option>
+              </select>
+              <select class="atf-sel" id="atf-req">
+                <option value="0">Optional</option>
+                <option value="1">Required</option>
+              </select>
+              <button class="btn-atf" onclick="addCustomTask()">ADD</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Export -->
+        <div class="sset-section" style="margin-bottom:16px">
+          <div class="sset-hdr">💾 Data &amp; Export</div>
+          <div class="srow" style="border-bottom:none;flex-direction:column;align-items:stretch;gap:8px;padding-bottom:6px">
+            <button class="btn-export blue" onclick="exportData()" style="margin-bottom:0">📤 Export All Data (JSON)</button>
+            <button class="btn-export green" onclick="exportCSV()" style="margin-bottom:0">📊 Export Clock Records (CSV)</button>
+          </div>
+        </div>
+
+        <button class="btn-danger" onclick="clearAllData()">🗑 Reset All Data</button>
+
+      </div>
+      <div style="height:24px"></div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         SUMMARY SCREEN
+    ════════════════════════════════ -->
+    <div id="scr-summary" class="screen">
+      <div id="sum-content" class="sum-wrap"></div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <!-- Bottom Navigation -->
+  <nav class="bot-nav">
+    <button class="nb on" id="nav-home" onclick="go('home')">
+      <div class="ni">🏠</div><span>Home</span>
+    </button>
+    <button class="nb" id="nav-timetable" onclick="go('timetable')">
+      <div class="ni">📋</div><span>Rota</span>
+    </button>
+    <button class="nb" id="nav-history" onclick="go('history')">
+      <div class="ni">📂</div><span>History</span>
+    </button>
+    <button class="nb" id="nav-settings" onclick="go('settings')">
+      <div class="ni">⚙️</div><span>Settings</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Alarm Banner -->
+<div class="alarm" id="alarm">
+  <div class="alarm-t">⏰ Shift Alert!</div>
+  <div class="alarm-s" id="alarm-sub">Time to start your shift</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Scripts — order matters -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+<script src="js/state.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/checklist.js"></script>
+<script src="js/timetable.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

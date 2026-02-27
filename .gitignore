@@ -1,0 +1,29 @@
+# BootsRx .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+generate_icons.py
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local dev
+.env
+.env.local
+
+# SVG source icons (only keep PNGs)
+icons/*.svg
