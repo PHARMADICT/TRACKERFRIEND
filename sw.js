@@ -1,5 +1,69 @@
+@@ -20,51 +20,51 @@ A progressive web app for **Boots Pharmacy pharmacists** to manage shifts, manda
+| **Timetable OCR** | Upload rota photo → auto-scan → tap shift time to set |
+| **Shift History** | All completed shifts stored locally with full details |
+| **Offline Ready** | Full offline support via Service Worker |
+
+---
+
+## 📱 Install on iPhone
+
+1. Open `index.html` URL in **Safari** (not Chrome)
+2. Tap the **Share** button (box with arrow)
+3. Tap **Add to Home Screen**
+4. Tap **Add** — icon appears on your home screen
+5. Open from home screen — runs as a standalone app ✅
+
+---
+
+## 🗂 File Structure
+
+```
+bootsrx/
+├── index.html          ← Main PWA entry point
+├── manifest.json       ← PWA manifest (name, icons, display)
+├── sw.js               ← Service worker (offline caching)
+├── css/
+│   └── style.css       ← All styles (variables, flip card, animations)
+├── js/
+├── JS/
+│   ├── state.js        ← State management + localStorage
+│   ├── timer.js        ← 8hr countdown, alarm polling, vibration
+│   ├── checklist.js    ← Task list render + interactions
+│   ├── timetable.js    ← OCR upload + manual entry
+│   ├── ui.js           ← All UI rendering, nav, settings, summary
+│   └── app.js          ← Entry point, SW registration, global fns
+└── icons/
+    ├── icon-72.png     ← PWA icons (all sizes)
+    ├── icon-96.png
+    ├── icon-128.png
+    ├── icon-144.png
+    ├── icon-152.png
+    ├── icon-192.png
+    ├── icon-384.png
+    └── icon-512.png
+```
+
+---
+
+## 🚀 Deploy on GitHub Pages
+
+1. Create a new GitHub repo (e.g. `bootsrx`)
+2. Upload **all files** keeping the folder structure
+3. Go to **Settings → Pages**
+4. Set Source: **Deploy from a branch**, branch: `main`, folder: `/ (root)`
+index.html
+index.html
++6
+-6
+
+sw.js
+sw.js
++7
+-7
+
 /* BootsRx Service Worker v2.0 */
 const CACHE = 'bootsrx-v2';
+const CACHE = 'bootsrx-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +74,12 @@ const ASSETS = [
   './js/timer.js',
   './js/checklist.js',
   './js/timetable.js',
+  './JS/app.js',
+  './JS/state.js',
+  './JS/ui.js',
+  './JS/timer.js',
+  './JS/checklist.js',
+  './JS/timetable.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
