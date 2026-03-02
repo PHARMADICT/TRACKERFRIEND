@@ -372,20 +372,55 @@
   <!-- Bottom Navigation -->
   <nav class="bot-nav">
     <button class="nb on" id="nav-home" onclick="go('home')">
-      <div class="ni">🏠</div><span>Home</span>
-    </button>
-    <button class="nb" id="nav-timetable" onclick="go('timetable')">
-      <div class="ni">📋</div><span>Rota</span>
-    </button>
-    <button class="nb" id="nav-history" onclick="go('history')">
-      <div class="ni">📂</div><span>History</span>
-    </button>
-    <button class="nb" id="nav-settings" onclick="go('settings')">
-      <div class="ni">⚙️</div><span>Settings</span>
-    </button>
-  </nav>
-</div>
-
+   (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/index.html b/index.html
+index 34ee6422d6b3ce4fe38a9fce3fbd91a6cadfd3e5..74c02949c4cd26dd1fddaf68c4dea71f8658c764 100644
+--- a/index.html
++++ b/index.html
+@@ -375,34 +375,34 @@
+       <div class="ni">🏠</div><span>Home</span>
+     </button>
+     <button class="nb" id="nav-timetable" onclick="go('timetable')">
+       <div class="ni">📋</div><span>Rota</span>
+     </button>
+     <button class="nb" id="nav-history" onclick="go('history')">
+       <div class="ni">📂</div><span>History</span>
+     </button>
+     <button class="nb" id="nav-settings" onclick="go('settings')">
+       <div class="ni">⚙️</div><span>Settings</span>
+     </button>
+   </nav>
+ </div>
+ 
+ <!-- Alarm Banner -->
+ <div class="alarm" id="alarm">
+   <div class="alarm-t">⏰ Shift Alert!</div>
+   <div class="alarm-s" id="alarm-sub">Time to start your shift</div>
+ </div>
+ 
+ <!-- Toast -->
+ <div class="toast" id="toast"></div>
+ 
+ <!-- Scripts — order matters -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+-<script src="js/state.js"></script>
+-<script src="js/timer.js"></script>
+-<script src="js/checklist.js"></script>
+-<script src="js/timetable.js"></script>
+-<script src="js/ui.js"></script>
+-<script src="js/app.js"></script>
++<script src="JS/state.js"></script>
++<script src="JS/timer.js"></script>
++<script src="JS/checklist.js"></script>
++<script src="JS/timetable.js"></script>
++<script src="JS/ui.js"></script>
++<script src="JS/app.js"></script>
+ 
+ </body>
+ </html>
+ 
+EOF
+)
 <!-- Alarm Banner -->
 <div class="alarm" id="alarm">
   <div class="alarm-t">⏰ Shift Alert!</div>
