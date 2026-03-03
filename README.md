@@ -17,10 +17,10 @@ A progressive web app for **Boots Pharmacy pharmacists** to manage shifts, manda
 | **Clock Records** | Every shift: Clock In, Clock Out, Total Hours saved forever |
 | **Export CSV** | One tap to get all clock records as a spreadsheet |
 | **Custom Tasks** | Add your own tasks (e.g. CD Book Check) in Settings |
+@@ -20,51 +20,51 @@ A progressive web app for **Boots Pharmacy pharmacists** to manage shifts, manda
 | **Timetable OCR** | Upload rota photo → auto-scan → tap shift time to set |
 | **Shift History** | All completed shifts stored locally with full details |
 | **Offline Ready** | Full offline support via Service Worker |
-
 ---
 
 ## 📱 Install on iPhone
