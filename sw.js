@@ -1,15 +1,15 @@
 /* BootsRx Service Worker v2.0 */
-const CACHE = 'bootsrx-v2';
+const CACHE = 'bootsrx-v3';
 const ASSETS = [
   './',
   './index.html',
   './css/style.css',
-  './js/app.js',
-  './js/state.js',
-  './js/ui.js',
-  './js/timer.js',
-  './js/checklist.js',
-  './js/timetable.js',
+  './JS/app.js',
+  './JS/state.js',
+  './JS/ui.js',
+  './JS/timer.js',
+  './JS/checklist.js',
+  './JS/timetable.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

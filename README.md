@@ -42,7 +42,7 @@ bootsrx/
 ├── sw.js               ← Service worker (offline caching)
 ├── css/
 │   └── style.css       ← All styles (variables, flip card, animations)
-├── js/
+├── JS/
 │   ├── state.js        ← State management + localStorage
 │   ├── timer.js        ← 8hr countdown, alarm polling, vibration
 │   ├── checklist.js    ← Task list render + interactions
